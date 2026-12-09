@@ -1,0 +1,48 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+void marge( vector<int>&a, int l,int  r, int ll, int rr){
+ int len = r-l+1 + rr-ll+1;
+  vector<int>f(len);
+
+   int st = l;
+  for( int i = 0; i<len; i++){
+    if( l<=r && ll<=rr){
+        f[i] = min(a[l], a[ll]);
+        if( a[l]<= a[ll]){
+            l++;
+        }
+        else{
+            ll++;
+        }
+    }
+    else if(l<=r){
+        f[i] = a[l++];
+    }
+    else{
+        f[i]  = a[ll++];
+    }
+  }
+  for( int i = 0, j = st; i<len; i++){
+    a[j++] = f[i];
+  }
+}
+
+void msort( vector<int> &a, int l, int r){
+  if( l >= r)return ;
+  int m = (l+r)/2;
+  msort(a, l, m);
+  msort(a,m+1, r);
+  marge(a, l, m, m+1, r);
+}
+int32_t main(){
+    ios_base::sync_with_stdio(false); cin.tie(0);
+    int n; cin>>n;
+    vector<int>a(n);
+    for( int &i : a)cin>>i;
+
+   msort(a, 0, n-1);
+   for( int i = 0; i<n; i++){
+    cout<<a[i]<<' ';
+   }
+}
